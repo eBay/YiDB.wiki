@@ -4,7 +4,7 @@ The persistence service provides CRUD API for the runtime entity of metadata. Th
 
 # 2. Entity Data Model
 
-Each entity contains internal fields which are used by CMS for management.
+Each entity contains internal fields which are used by YiDB for management.
 
 | attribute | mongo datatype | default | comments |
 | -------------| -------------| -----:| -----| 
@@ -25,7 +25,7 @@ Each entity contains internal fields which are used by CMS for management.
 
 # 3. Entity Operation
 
-CMS supports the following entity-level operations.
+YiDB supports the following entity-level operations.
 
 ### 3.1. Create
 ````
