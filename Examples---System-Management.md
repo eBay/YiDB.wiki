@@ -62,7 +62,7 @@ PUT /states
 
 ## List all service status
 
-Query all service status of CMS.
+Query all service status of YiDB.
 
 ````
 GET /services
@@ -78,7 +78,7 @@ GET /services/healthyService
 
 ## Set service status
 
-Set the service status of the CMS server.
+Set the service status of the YiDB server.
 
 ````
 PUT /services/healthyService
