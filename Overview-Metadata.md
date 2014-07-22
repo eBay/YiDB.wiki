@@ -6,7 +6,7 @@ YiDB is totally drievn by metadata model. The metadata model is based on object-
 
 ## 2.1. Repository
 
-Respository is a self-contained data collection under CMS management. You can think it as database in mysql. YiDB supports multiple data repositories for desired data isolation.
+Respository is a self-contained data collection under YiDB management. You can think it as database in mysql. YiDB supports multiple data repositories for desired data isolation.
 
 Each repository has it's own metadata. It means the scope of metadata is repository.
 
