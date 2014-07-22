@@ -207,30 +207,15 @@ GET /repositories/cmsdb/branches/main/ResourceCapacity1/{oid}
 Define CrossRepository Relationship on metadata field.
 
 1, Create new repository "cross_repo_test"
-1
-2
-3
-4
+````
 POST /repositories
 {
     "repositoryName": "cross_repo_test"
 }
-Create a new entity of "ApplicationService" type on "cmsdb" repository
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
+````
+
+2, Create a new entity of "ApplicationService" type on "cmsdb" repository
+````
 POST /repositories/cmsdb/branches/main/ApplicationService
 {
     "_type": "ApplicationService",
@@ -246,23 +231,10 @@ POST /repositories/cmsdb/branches/main/ApplicationService
     ],
     "activeManifestCur": "manifest-1.0"
 }
-Create a metadata which has a reference to other metadata in the other repository.
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
+````
+
+3, Create a metadata which has a reference to other metadata in the other repository.
+````
 POST /repositories/cross_repo_test/metadata
 {
     "name": "RefApplicationService",
@@ -279,17 +251,10 @@ POST /repositories/cross_repo_test/metadata
         }
     }
 }
-Create an entity based on the created metadata. 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
+````
+
+4, Create an entity based on the created metadata. 
+````
 POST /repositories/cross_repo_test/branches/main/RefApplicationService
 {
     "_type": "RefApplicationService",
@@ -300,30 +265,19 @@ POST /repositories/cross_repo_test/branches/main/RefApplicationService
         "_type":"ApplicationService"
     }]
 }
-Get the created entity to check CrossRepository reference value.
-1
+````
+
+5, Get the created entity to check CrossRepository reference value.
+````
 GET /repositories/cross_repo_test/branches/main/RefApplicationService/{oid}
-Define Inner Relationship
+````
+
+## Define Inner Relationship
 
 Define Inner Relationship on metadata field.
 
-Create an inner metadata. 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
+1, Create an inner metadata. 
+````
 POST /repositories/cmsdb/metadata
 {
     "name": "DoorLock",
@@ -340,30 +294,10 @@ POST /repositories/cmsdb/metadata
     "embed": false,
     "inner": true
 }
-Create an outer metadata which has inner type reference. 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
+````
+
+2, Create an outer metadata which has inner type reference. 
+````
 POST /repositories/cmsdb/metadata
 {
     "name": "DoorTest",
@@ -387,14 +321,10 @@ POST /repositories/cmsdb/metadata
         }
     }
 }
-Create an outer entity based on outer metadata. 
-1
-2
-3
-4
-5
-6
-7
+````
+
+3, Create an outer entity based on outer metadata. 
+````
 POST /repositories/cmsdb/branches/main/DoorTest
 {
     "_type": "DoorTest"
@@ -402,14 +332,10 @@ POST /repositories/cmsdb/branches/main/DoorTest
     "name": "DoorForTest",
     "_branch": "main"
 }
-Create an inner entity based on inner metadata and attache to outer entity (DoorTest -> lock). 
-1
-2
-3
-4
-5
-6
-7
+````
+
+4, Create an inner entity based on inner metadata and attache to outer entity (DoorTest -> lock). 
+````
 POST /repositories/cmsdb/branches/main/DoorLock
 {
     "_type": "DoorLock",
@@ -417,6 +343,9 @@ POST /repositories/cmsdb/branches/main/DoorLock
     "name": "LockForTest",
     "_branch": "main"
 }
-Get the created outer entity and check the inner reference there. 
-1
+````
+
+5, Get the created outer entity and check the inner reference there. 
+````
 GET /repositories/cmsdb/branches/main/DoorTest/{oid}
+````
