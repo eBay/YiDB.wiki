@@ -68,7 +68,7 @@ Query all service status of CMS.
 GET /services
 ````
 
-Query given service status
+## Query given service status
 
 Query the status of the given service.
 
