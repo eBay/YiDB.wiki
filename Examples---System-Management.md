@@ -64,8 +64,10 @@ PUT /states
 
 Query all service status of CMS.
 
-1
+````
 GET /services
+````
+
 Query given service status
 
 Query the status of the given service.
