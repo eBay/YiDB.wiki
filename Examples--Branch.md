@@ -1,12 +1,12 @@
 ## Branch
 
 ````
-git clone git@github.scm.corp.ebay.com:cloud-cms/cms.open.git to see the scripts behind all the examples on this site.
+git clone https://github.com/eBay/YiDB.git to see the scripts behind all the examples on this site.
 ````
 
 ## Query branches
 
-Use following query to list all branches in CMS.
+Use following query to list all branches in YiDB.
 
 ````
 GET /repositories/cmsdb/branches
@@ -14,7 +14,7 @@ GET /repositories/cmsdb/branches
 
 ## Query given branches
 
-Use following query to list given branches in CMS.
+Use following query to list given branches in YiDB.
 
 ````
 GET /repositories/cmsdb/branches/main
