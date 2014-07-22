@@ -20,7 +20,7 @@ MetaClass defines a type of entities, each MetaClass has a name and it is global
 
 
 | attribute        | mongo datatype           | default  | comments  |
-| ------------- |:-------------:| -----:| -----:|
+| ------------- |-------------| -----| -----|
 |_id | string |  |mongoDB internal ObjectID
 |name | string |  |unique name
 |pluralName | string |  |unique plural name, plural name can be null|
@@ -36,7 +36,7 @@ Field defines the attribute/relationship of a Class, Field name is unique within
 
 ### 2.3.1. Attribute Field
 |attribute	|mongo datatype	|default	|mandatory	|comments|
-| -------------:|-------------:| -----:| -----:| -----:| -----:|
+| -------------|-------------| -----| -----| -----|-----|
 | name | string |  | yes | name of this field |
 | description | string |  |  | description of this field |
 | <span>dataType</span> | string | &quot;string&quot; | yes | possible value &quot;string&quot;,&quot;integer&quot;,&quot;long&quot;,&quot;double&quot;,&quot;boolean&quot;,&quot;date&quot;,&quot;enumeration&quot;,  &quot;json&quot;, &quot;relationship&quot; |
@@ -46,3 +46,14 @@ Field defines the attribute/relationship of a Class, Field name is unique within
 | enumValues | string[] |  |  | enum values |
 | expression | string |  |  | js expression |
 | validation | string |  |  | js to validate the field value | 
+
+### 2.3.2. Relationship Field
+|attribute|mongo datatype|default|mandatory|comments|
+| -------------|-------------| -----| -----| -----|-----|
+|name|string||yes|name of this field|
+|dataType|string||yes|must be reference|
+|cardinality|string|&quot;one&quot;||&quot;one&quot;, &quot;many&quot;|
+|refDataType|string||yes|referenced metaclass name|
+|relationType|string|&quot;Reference&quot;||&quot;Reference&quot;, &quot;Embedded&quot;: The embedded relationship will stored the target object in the source object. For example, Interface is embedded in NodeServer.interafces&quot;CrossRepository&quot;&quot;Inner&quot;: An inner class could not be created standalone. Its life-cycle is managed by its host class.CMS should support cascading deletion when deleting host class object. E.g. The inner class objects should be deleted recursively.|
+|consistencyType|string|Normal|yes|&quot;Normal&quot;, &quot;Strong&quot;:If a reference is Strong reference, CMS server will do dataintegrity check while creating/updating ordeleting runtime data.|
+
