@@ -1,12 +1,12 @@
 # 1. Overview
 
-CMS is totally drievn by metadata model. The metadata model is based on object-oriented paradigm that can support graph/tree data model. The metadata can contain two types of field: attribute field define payload of entity and relationship field define relationship between entity. The metadata is extensible by inheritance: child metadata can inherit fields from parent metadata.
+YiDB is totally drievn by metadata model. The metadata model is based on object-oriented paradigm that can support graph/tree data model. The metadata can contain two types of field: attribute field define payload of entity and relationship field define relationship between entity. The metadata is extensible by inheritance: child metadata can inherit fields from parent metadata.
 
 # 2. Metadata Data Model
 
 ## 2.1. Repository
 
-Respository is a self-contained data collection under CMS management. You can think it as database in mysql. CMS supports multiple data repositories for desired data isolation.
+Respository is a self-contained data collection under CMS management. You can think it as database in mysql. YiDB supports multiple data repositories for desired data isolation.
 
 Each repository has it's own metadata. It means the scope of metadata is repository.
 
@@ -55,5 +55,5 @@ Field defines the attribute/relationship of a Class, Field name is unique within
 |cardinality|string|&quot;one&quot;||&quot;one&quot;, &quot;many&quot;|
 |refDataType|string||yes|referenced metaclass name|
 |relationType|string|&quot;Reference&quot;||&quot;Reference&quot;, &quot;Embedded&quot;: The embedded relationship will stored the target object in the source object. For example, Interface is embedded in NodeServer.interafces&quot;CrossRepository&quot;&quot;Inner&quot;: An inner class could not be created standalone. Its life-cycle is managed by its host class.CMS should support cascading deletion when deleting host class object. E.g. The inner class objects should be deleted recursively.|
-|consistencyType|string|Normal|yes|&quot;Normal&quot;, &quot;Strong&quot;:If a reference is Strong reference, CMS server will do dataintegrity check while creating/updating ordeleting runtime data.|
+|consistencyType|string|Normal|yes|&quot;Normal&quot;, &quot;Strong&quot;:If a reference is Strong reference, YiDB server will do dataintegrity check while creating/updating ordeleting runtime data.|
 
