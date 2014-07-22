@@ -54,6 +54,6 @@ Field defines the attribute/relationship of a Class, Field name is unique within
 |dataType|string||yes|must be reference|
 |cardinality|string|&quot;one&quot;||&quot;one&quot;, &quot;many&quot;|
 |refDataType|string||yes|referenced metaclass name|
-|relationType|string|&quot;Reference&quot;||&quot;Reference&quot;, &quot;Embedded&quot;: The embedded relationship will stored the target object in the source object. For example, Interface is embedded in NodeServer.interafces&quot;CrossRepository&quot;&quot;Inner&quot;: An inner class could not be created standalone. Its life-cycle is managed by its host class.CMS should support cascading deletion when deleting host class object. E.g. The inner class objects should be deleted recursively.|
+|relationType|string|&quot;Reference&quot;||&quot;Reference&quot;, &quot;Embedded&quot;: The embedded relationship will stored the target object in the source object. For example, Interface is embedded in NodeServer.interafces&quot;CrossRepository&quot;&quot;Inner&quot;: An inner class could not be created standalone. Its life-cycle is managed by its host class.YiDB should support cascading deletion when deleting host class object. E.g. The inner class objects should be deleted recursively.|
 |consistencyType|string|Normal|yes|&quot;Normal&quot;, &quot;Strong&quot;:If a reference is Strong reference, YiDB server will do dataintegrity check while creating/updating ordeleting runtime data.|
 
