@@ -1,6 +1,6 @@
 ## Entity
 ````
-git clone git@github.scm.corp.ebay.com:cloud-cms/cms.open.git to see the scripts behind all the examples on this site.
+git clone https://github.com/eBay/YiDB.git to see the scripts behind all the examples on this site.
 ````
 
 ## Query an Entity
