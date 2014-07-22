@@ -1,12 +1,12 @@
 ## Repository
 
 ````
-git clone git@github.scm.corp.ebay.com:cloud-cms/cms.open.git to see the scripts behind all the examples on this site.
+git clone https://github.com/eBay/YiDB.git to see the scripts behind all the examples on this site.
 ````
 
 ## Query repositories
 
-Use following query to list all repositories in CMS.
+Use following query to list all repositories in YiDB.
 
 ````
 GET /repositories
@@ -14,7 +14,7 @@ GET /repositories
 
 ## Create a repositories
 
-Create a repository in CMS.
+Create a repository in YiDB.
 
 ````
 POST /repositories             
@@ -25,7 +25,7 @@ POST /repositories
 
 ## Query given repository
 
-Use following query to list given repository in CMS.
+Use following query to list given repository in YiDB.
 
 ````
 GET /repositories/cmsdb
