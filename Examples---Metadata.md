@@ -1,11 +1,11 @@
 ## Metadata
 ````
-git clone git@github.scm.corp.ebay.com:cloud-cms/cms.open.git to see the scripts behind all the examples on this site.
+git clone https://github.com/eBay/YiDB.git to see the scripts behind all the examples on this site.
 ````
 
 ## List metadatas in given repository
 
-CMS provides URI to list all metadatas in a given repsitory. For example, to list all metadata in "cmsdb" repository, use follwing URI.
+YiDB provides URI to list all metadatas in a given repsitory. For example, to list all metadata in "cmsdb" repository, use follwing URI.
 
 ````
 GET /repositories/cmsdb/metadata
