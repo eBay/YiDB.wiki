@@ -28,64 +28,84 @@ Each entity contains internal fields which are used by CMS for management.
 CMS supports the following entity-level operations.
 
 ### 3.1. Create
-`POST /repositories/<repository name>/branches/main/B
+````
+POST /repositories/<repository name>/branches/main/B   
 {
-   B's body
-}`
+   B's body   
+}
+````
 
 
 ### 3.2. Modify
+````
 POST /repositories/<repository name>/branches/main/B<b-oid>
 {
    B's body
 }
+````
 
 ### 3.3. Replace
+````
 PUT /repositories/<repository name>/branches/main/B<b-oid>
 {
    B's body
 }
+````
 
 ### 3.4. Delete
+````
 DELETE /repositories/<repository name>/branches/main/B<b-oid>
+````
 
 ### 3.5. Push values to Array Field
+````
 POST /repositories/<repository name>/branches/main/B<b-oid>/B<field name>/actions/push
 {
    "value1",
    "value2"
 }
+````
 
 ### 3.6. Pull values from Array Field
+````
 POST /repositories/<repository name>/branches/main/B<b-oid>/B<field name>/actions/pull
 {
    "value1",
    "value2"
 }
+````
 
 ### 3.7. Delete Field
+````
 Delete /repositories/<repository name>/branches/main/B<b-oid>/B<field name>
+````
 
 ### 3.8. Batch Create
+````
 POST /repositories/<repository name>/branches/main/entities
 [
    { A's body },
    { B's body },
    { C's body }
 ]
+````
 
 ### 3.9. Batch Modify
+````
 PUT /repositories/<repository name>/branches/main/entities
 [
    { A's body },
    { B's body },
    { C's body }
 ]
+````
 
 ### 3.10. Batch Delete
+````
 Delete /repositories/<repository name>/branches/main/entities
 [
   { "oid": <oid-1>, "type": <type-1> },
   { "oid": <oid-2>, "type": <type-2> },
   { "oid": <oid-3>, "type": <type-3> }
 ]
+````
