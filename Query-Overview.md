@@ -36,3 +36,27 @@ The query service provides an imperative style query language that defines the t
 | maxFetch | A number of the max fetch size when query database. This size ONLY affects the sub query. |  | no | null | maxFetch=1000 | 
 | mode |  | uri;normal;count |  | uri | mode=uri | 
 | explain | Show query explanation or not | true;false | no | false | explain=true | 
+
+### 2.4. Query Pagination
+
+Basically, CMS query is built on backend database query result. Since CMS doesn't control the low-level data storage. For join query, the join data must be fetched and present in memory. CMS query support two different mode: SKIP_BASED and ID_BASED. The reason to support two kinds of pagination comes from practice of the traditional database queries. These two mode of query is controlled by "paginationMode" query parameter, and both of them would return an "pagination" json section as connecting between two pages.
+  
+|Mode	|Structure	|Description|
+| -------------|-------------| -----|
+|SKIP_BASED	|skip/limit number (array for multiple class join), hint, maxFetch(sub query only), sortOn, sortOrder|	Typical concept of skip for large result. For single metaclass query, the skip simple means ignore # of entities which match the query. For joined queries, the skip/limit are overridden and extended to be arrays of numbers, which means the specific skip/limit on each joined metaclases. This extended array skip/limit pagination has fundamental difference for the traditional pagination. It's affect on query are determined by query executed order, means it's highly depended on the query planner. This is an exposure of CMS internal mechanism, the detailed description stated in below section.|
+|ID_BASED	|cursor value (a json representation for single metaclass query, OR an array of object id for joined query), hint, maxFetch(sub query only), sortOn, sortOrder|	erridden and extended to be arrays of numbers, which means the specific skip/limit on each joined metaclases. This extended array skip/limit pagination has fundamental difference for the traditional pagination. It's affect on query are determined by query executed order, means it's highly depended on the query planner. This is an exposure of CMS internal mechanism, the detailed description stated in below section.|
+
+### 2.5. Aggregation
+
+Aggregations are operations that process data records and return computed results. CMS provides a rich set of aggregation operations that examine and perform calculations on the data sets. Aggregations can be used in match-fitler expression and output-projections.
+
+For example,
+ServiceInstance<@activeManifestDiff>[ $count() > 1] { @activeManifestDiff, $sum(@_pversion), $avg(@_version), $count() }
+
+|Operators |	Description|
+| -------------|-------------|
+|$count|	Returns the count of the objects in a group.|
+|$avg|	Returns an average of all the values in a group.|
+|$max|	Returns the highest value in a group.|
+|$min|	Returns the lowest value in a group.|
+|$sum|	Returns the sum of all the values in a group.|
