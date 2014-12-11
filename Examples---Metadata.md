@@ -131,8 +131,12 @@ POST /repositories/cmsdb/metadata/ApplicationService/indexes
 {
        "indexName": "appIdIndex",
        "keyList": ["appId"],
-       "indexOptions": []
+       "indexOptions": ["unique"]
 }
+
+"indexOPtions" includes
+unique, sparse, hashed
+They are mongo supported index type
 ````
 
 ## Delete index
