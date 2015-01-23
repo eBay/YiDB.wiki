@@ -74,3 +74,7 @@ GET repositories/cmsdb/branches/main/query/BridgeGroup[@networkDevices=& Network
 GET repositories/cmsdb/branches/main/query/ApplicationService{*}.(serviceInstances[@resourceId=~"si-resourceId.*"]{*} && updateStrategies{*})
 ````
 
+Note:
+If you want to paste your query string in a browser or something like that, please remember to ENCODE it first.
+query string after encode
+Server%5B%40status%3D%22Validated%22%5D.asset%7B*%7D.rack%5B%40name%3D%22F2%22%5D
